@@ -1,6 +1,32 @@
 document.documentElement.classList.add('js-enabled');
 
 window.addEventListener('DOMContentLoaded', function(){
+  var reportView = document.getElementById('report-view');
+  var journeyView = document.getElementById('journey-view');
+  var journeyFrame = document.getElementById('journey-frame');
+  var tabs = document.querySelectorAll('.view-tab');
+
+  function setView(name){
+    var isReport = name === 'report';
+    tabs.forEach(function(tab){
+      var active = tab.dataset.view === name;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    reportView.classList.toggle('active', isReport);
+    journeyView.classList.toggle('active', !isReport);
+
+    if (!isReport && !journeyFrame.src) {
+      journeyFrame.src = 'customer-journey.html';
+    }
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ setView(tab.dataset.view); });
+  });
+
+  setView('report');
+
   setTimeout(function(){
     document.documentElement.classList.add('loaded');
   }, 60);

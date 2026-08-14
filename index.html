@@ -11,26 +11,32 @@
 </head>
 <body>
 
-<aside class="rail fade-in">
-  <div class="mark">
-    <b>Julio<br>2026</b>
-    <span>Marketing · Puntos Saludables</span>
-  </div>
-  <nav id="nav">
-    <a href="#resumen"><i>00</i>Resumen del mes</a>
-    <a href="#p1"><i>01</i>Social media</a>
-    <a href="#p2"><i>02</i>Modelo de visita · MEFID</a>
-    <a href="#p3"><i>03</i>Buyer persona</a>
-    <a href="#p4"><i>04</i>Benchmarking</a>
-    <a href="#p56"><i>05</i>Campañas Meta e interna</a>
-    <a href="#p7"><i>07</i>Piloto UGC</a>
-    <a href="#p8"><i>08</i>Cohorte UGC</a>
-    <a href="#cierre"><i>—</i>Estado al cierre</a>
-  </nav>
-  <div class="sig">María Alejandra Nieto Cotes<br>Analista de Fidelización<br>Unidrogas S.A.S.</div>
-</aside>
+<div class="view-switcher" role="tablist" aria-label="Cambiar vista">
+  <button class="view-tab active" type="button" role="tab" aria-selected="true" data-view="report">Informe de gestión</button>
+  <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="journey">Customer Journey</button>
+</div>
 
-<main>
+<div id="report-view" class="view-panel active">
+  <aside class="rail fade-in">
+    <div class="mark">
+      <b>Julio<br>2026</b>
+      <span>Marketing · Puntos Saludables</span>
+    </div>
+    <nav id="nav">
+      <a href="#resumen"><i>00</i>Resumen del mes</a>
+      <a href="#p1"><i>01</i>Social media</a>
+      <a href="#p2"><i>02</i>Modelo de visita · MEFID</a>
+      <a href="#p3"><i>03</i>Buyer persona</a>
+      <a href="#p4"><i>04</i>Benchmarking</a>
+      <a href="#p56"><i>05</i>Campañas Meta e interna</a>
+      <a href="#p7"><i>07</i>Piloto UGC</a>
+      <a href="#p8"><i>08</i>Cohorte UGC</a>
+      <a href="#cierre"><i>—</i>Estado al cierre</a>
+    </nav>
+    <div class="sig">María Alejandra Nieto Cotes<br>Analista de Fidelización<br>Unidrogas S.A.S.</div>
+  </aside>
+
+  <main>
 
 <!-- ===== HERO ===== -->
 <header class="hero fade-in" id="resumen">
@@ -337,7 +343,12 @@
   </div>
 </section>
 
-</main>
+  </main>
+</div>
+
+<div id="journey-view" class="view-panel" aria-live="polite">
+  <iframe id="journey-frame" title="Customer Journey del programa Puntos Saludables" loading="lazy"></iframe>
+</div>
 
 <script src="script.js"></script>
 </body>
